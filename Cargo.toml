@@ -1,0 +1,48 @@
+[package]
+name = "nullock"
+version = "0.1.2"
+edition = "2021"
+description = "NullLock — cofre criptografado zero-knowledge para arquivos, executáveis e pastas via CLI"
+license = "MIT"
+default-run = "nullock"
+
+[[bin]]
+name = "nullock"
+path = "src/main.rs"
+
+[dependencies]
+# Núcleo criptográfico
+argon2 = "0.5"
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+# Compressão pré-cifragem
+zstd = "0.13"
+
+# Arquivos / pastas
+tar = "0.4"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+rpassword = "7"
+anyhow = "1"
+
+# Sinais / limpeza
+ctrlc = "3"
+libc = "0.2"
+
+# Interface gráfica (janela nativa) — UI Tailwind/React embutida no binário
+# via include_dir; o Electron (desktop/) carrega a janela frameless sobre a
+# porta local 127.0.0.1:0 (aleatória); console ao vivo via SSE.
+tiny_http = "0.12"
+serde_json = "1"
+include_dir = "0.7"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"

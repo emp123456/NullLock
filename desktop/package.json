@@ -1,0 +1,15 @@
+{
+  "name": "nullock-desktop",
+  "productName": "NullLock",
+  "version": "0.1.2",
+  "description": "NullLock — janela nativa do cofre criptografado zero-knowledge.",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "start:debug": "ELECTRON_ENABLE_LOGGING=1 electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}
